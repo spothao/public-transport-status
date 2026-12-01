@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-30T21:39:27.550112+00:00",
+  "generated_at": "2026-12-01T16:14:10.205796+00:00",
   "lines": {
     "ktm-komuter": {
-      "status": "delayed",
+      "status": "normal",
       "source": "news",
-      "headline": "Perkhidmatan KTM Komuter Lembah Klang, ETS alami kelewatan lebih sejam | Sinar Harian",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNLUF6ZUxQdjhqRmtKMkRkWkM0VHRyN1RRMTVZUWVLZUZuMHhPMThzc01rVW1rcG5NMDhTQXFXeUVMbkRTQ3ZoR1VKcHZCdWRuNjN5LV8zaVZYSkwzcmpfejNLdkZ4VWtSblBnSEN6LVF1ZG04N0k5cV92OVF2WmVudDl6UWJ3bGowcEZmS195QlhPdXBOR0UxNk1EaHFGeUlxdHFsai1zUUdCWmdxUWJTVVphTUk2eUpFUm52LVRMWW5lUHV1Nml4QdIBXEFVX3lxTE9aRVBEQThUOTVFMTRVbWw2bnJsaVhwdDlQVUZxRE9vMTFFbk42ZmRNUUZET1lSam1femozMk1wUzJOVE16M3phWmRqbWNlOE9GRXVQdzM0QmpfYVQw?oc=5",
-      "published": "2026-11-30T11:56:00+00:00"
+      "headline": "No disruption reported in the last 24 hours",
+      "url": "",
+      "published": null
     },
     "ktm-ets": {
       "status": "normal",
@@ -17,36 +17,36 @@
     },
     "lrt-kelana-jaya": {
       "status": "normal",
-      "source": "news",
-      "headline": "No disruption reported in the last 24 hours",
+      "source": "official",
+      "headline": "Normal service (per Rapid KL official)",
       "url": "",
       "published": null
     },
     "lrt-ampang": {
       "status": "normal",
-      "source": "news",
-      "headline": "No disruption reported in the last 24 hours",
+      "source": "official",
+      "headline": "Normal service (per Rapid KL official)",
       "url": "",
       "published": null
     },
     "mrt-kajang": {
       "status": "normal",
-      "source": "news",
-      "headline": "No disruption reported in the last 24 hours",
+      "source": "official",
+      "headline": "Normal service (per Rapid KL official)",
       "url": "",
       "published": null
     },
     "mrt-putrajaya": {
       "status": "normal",
-      "source": "news",
-      "headline": "No disruption reported in the last 24 hours",
+      "source": "official",
+      "headline": "Normal service (per Rapid KL official)",
       "url": "",
       "published": null
     },
     "monorail": {
       "status": "normal",
-      "source": "news",
-      "headline": "No disruption reported in the last 24 hours",
+      "source": "official",
+      "headline": "Normal service (per Rapid KL official)",
       "url": "",
       "published": null
     }
