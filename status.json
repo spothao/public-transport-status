@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T11:14:12.383495+00:00",
+  "generated_at": "2026-12-08T20:50:08.709676+00:00",
   "lines": {
     "ktm-komuter": {
       "status": "normal",
@@ -18,23 +18,23 @@
     "lrt-kelana-jaya": {
       "status": "normal",
       "source": "official",
-      "headline": "Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)",
-      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-93/",
-      "published": "2026-12-07T17:00:00+08:00"
+      "headline": "Perkhidmatan Pulih: Laluan Kelana Jaya",
+      "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-kelana-jaya-40/",
+      "published": "2026-12-08T18:29:00+08:00"
     },
     "lrt-ampang": {
       "status": "delayed",
       "source": "official",
-      "headline": "Kemas Kini Laluan Ampang/Sri Petaling",
-      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1428/",
-      "published": "2026-12-07T16:45:00+08:00"
+      "headline": "Perkhidmatan Pulih: Laluan Ampang/Sri Petaling",
+      "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-ampang-sri-petaling-4/",
+      "published": "2026-12-08T20:20:00+08:00"
     },
     "mrt-kajang": {
       "status": "normal",
       "source": "official",
-      "headline": "Kemas Kini: Laluan Kajang (Stesen Bukit Bintang)",
-      "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-bukit-bintang-25/",
-      "published": "2026-12-07T19:32:00+08:00"
+      "headline": "Kemas Kini: Laluan Kajang (Stesen Pasar Seni & Bukit Bintang)",
+      "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-pasar-seni-bukit-bintang-15/",
+      "published": "2026-12-08T19:21:00+08:00"
     },
     "mrt-putrajaya": {
       "status": "normal",
