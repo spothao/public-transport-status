@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T23:41:39.233499+00:00",
+  "generated_at": "2026-12-10T14:33:44.625684+00:00",
   "lines": {
     "ktm-komuter": {
       "status": "normal",
@@ -46,8 +46,8 @@
     "monorail": {
       "status": "normal",
       "source": "official",
-      "headline": "Normal service (per Rapid KL official)",
-      "url": "",
+      "headline": "Recently reported in news (official status: Normal): Monorel tergendala, tiga laluan tren perantara disediakan",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQRUdFZzdxeGVIUGMtdm1BbU9LM3lIZmd0QXZPcHZXWEY2dUt4aFdRZHU1LU5xU3Ytb1VMNkprajJVSkkxdVllXzAtYXFxUmJHVWEyY3FXcjFnWEowQlprdENVUktQdG5NaTNIY2RzdFdhU012U3dtMnBSQ3YtQ2k3YUtkRXFfbE5VUjJDb2tDXy1OeldUUEFCRFdPQkpmdXliQlE?oc=5",
       "published": null
     }
   }
