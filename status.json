@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T01:58:35.816806+00:00",
+  "generated_at": "2026-12-11T15:20:21.935670+00:00",
   "lines": {
     "ktm-komuter": {
       "status": "normal",
@@ -18,16 +18,16 @@
     "lrt-kelana-jaya": {
       "status": "normal",
       "source": "official",
-      "headline": "Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)",
-      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-96/",
-      "published": "2026-12-10T17:00:00+08:00"
+      "headline": "KEMAS KINI LALUAN KELANA JAYA: PERKHIDMATAN KEMBALI NORMAL BERMULA JAM 2.12 PETANG",
+      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-perkhidmatan-kembali-normal-bermula-jam-2-12-petang/",
+      "published": null
     },
     "lrt-ampang": {
       "status": "delayed",
       "source": "official",
       "headline": "Kemas Kini Laluan Ampang/Sri Petaling",
-      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1434/",
-      "published": "2026-12-10T16:45:00+08:00"
+      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1436/",
+      "published": "2026-12-11T16:45:00+08:00"
     },
     "mrt-kajang": {
       "status": "normal",
@@ -46,9 +46,9 @@
     "monorail": {
       "status": "normal",
       "source": "official",
-      "headline": "Recently reported in news (official status: Normal): Monorel tergendala, tiga laluan tren perantara disediakan",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQRUdFZzdxeGVIUGMtdm1BbU9LM3lIZmd0QXZPcHZXWEY2dUt4aFdRZHU1LU5xU3Ytb1VMNkprajJVSkkxdVllXzAtYXFxUmJHVWEyY3FXcjFnWEowQlprdENVUktQdG5NaTNIY2RzdFdhU012U3dtMnBSQ3YtQ2k3YUtkRXFfbE5VUjJDb2tDXy1OeldUUEFCRFdPQkpmdXliQlE?oc=5",
-      "published": null
+      "headline": "Kemas Kini Kekerapan: Laluan Monorel",
+      "url": "https://myrapid.com.my/kemas-kini-kekerapan-laluan-monorel-68/",
+      "published": "2026-12-11T18:04:00+08:00"
     }
   }
 }
