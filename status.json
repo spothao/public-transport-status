@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T15:43:27.104003+00:00",
+  "generated_at": "2026-12-12T01:52:30.558778+00:00",
   "lines": {
     "ktm-komuter": {
       "status": "normal",
@@ -17,38 +17,38 @@
     },
     "lrt-kelana-jaya": {
       "status": "normal",
-      "source": "official",
-      "headline": "KEMAS KINI LALUAN KELANA JAYA: PERKHIDMATAN KEMBALI NORMAL BERMULA JAM 2.12 PETANG",
-      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-perkhidmatan-kembali-normal-bermula-jam-2-12-petang/",
+      "source": "news",
+      "headline": "No disruption reported in the last 24 hours",
+      "url": "",
       "published": null
     },
     "lrt-ampang": {
-      "status": "delayed",
-      "source": "official",
-      "headline": "Kemas Kini Laluan Ampang/Sri Petaling",
-      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1436/",
-      "published": "2026-12-11T16:45:00+08:00"
+      "status": "normal",
+      "source": "news",
+      "headline": "No disruption reported in the last 24 hours",
+      "url": "",
+      "published": null
     },
     "mrt-kajang": {
       "status": "normal",
-      "source": "official",
-      "headline": "Normal service (per Rapid KL official)",
+      "source": "news",
+      "headline": "No disruption reported in the last 24 hours",
       "url": "",
       "published": null
     },
     "mrt-putrajaya": {
       "status": "normal",
-      "source": "official",
-      "headline": "Normal service (per Rapid KL official)",
+      "source": "news",
+      "headline": "No disruption reported in the last 24 hours",
       "url": "",
       "published": null
     },
     "monorail": {
       "status": "normal",
-      "source": "official",
-      "headline": "Kemas Kini Kekerapan: Laluan Monorel",
-      "url": "https://myrapid.com.my/kemas-kini-kekerapan-laluan-monorel-68/",
-      "published": "2026-12-11T18:04:00+08:00"
+      "source": "news",
+      "headline": "No disruption reported in the last 24 hours",
+      "url": "",
+      "published": null
     }
   }
 }
