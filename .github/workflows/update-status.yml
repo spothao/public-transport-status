@@ -2,14 +2,11 @@ name: Update rail status
 
 on:
   schedule:
-    # Mon-Fri around 8:30am MYT (00:30 UTC) — two staggered runs because GitHub
-    # cron delays/drops single runs in this US-peak window; :17/:43 avoid the
-    # oversubscribed :00/:30 minute marks.
-    - cron: "17 0 * * 1-5"
-    - cron: "43 0 * * 1-5"
-    # Mon-Fri around 4:30pm MYT (08:30 UTC), same staggering.
-    - cron: "17 8 * * 1-5"
-    - cron: "43 8 * * 1-5"
+    # Every day, twice an hour at odd minutes. GitHub silently drops or delays
+    # scheduled runs (the weekday-only 4-run schedule went quiet for 2+ days in
+    # Dec 2026), so run often; a missed slot is then made up within the hour.
+    - cron: "13 * * * *"
+    - cron: "43 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -33,6 +30,10 @@ jobs:
 
       - name: Fetch status
         run: python scripts/fetch_status.py
+        env:
+          # Optional repo secret: a free Jina Reader API key stops r.jina.ai
+          # blocking shared GitHub runner IPs ("401 bad IP reputation").
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
 
       - name: Commit if changed
         run: |
@@ -40,4 +41,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add status.json
           git diff --cached --quiet || git commit -m "Update status.json [skip ci]"
+          git pull --rebase origin main
           git push

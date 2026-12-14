@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Fetch KTM/LRT disruption news and write status.json for the GitHub Pages site."""
 import json
+import os
+import random
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -90,13 +93,31 @@ RAPIDKL_NEWS_LINES = {
     "putrajaya": "mrt-putrajaya",
 }
 
+RAPIDKL_LINE_IDS = set(RAPIDKL_TABLE_LINES.values())
+
 RESUMED_WORDS = ["kembali beroperasi", "dipulihkan", "back to normal", "resumed", "seperti biasa"]
 
 
-def fetch_url(url: str, timeout: int = 60) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+def fetch_url(url: str, timeout: int = 60, attempts: int = 4) -> str:
+    """GET with retries. r.jina.ai anonymously blocks shared CI IPs now and then
+    (HTTP 401 "bad IP reputation" / 429), so retry with backoff and use the
+    optional JINA_API_KEY repo secret when it is set."""
+    headers = {"User-Agent": "Mozilla/5.0"}
+    key = os.environ.get("JINA_API_KEY", "").strip()
+    if key and "r.jina.ai" in url:
+        headers["Authorization"] = "Bearer " + key
+    last: Exception | None = None
+    for i in range(attempts):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read().decode("utf-8", errors="replace")
+        except Exception as e:  # noqa: BLE001 - retry on any network/HTTP error
+            last = e
+            if i < attempts - 1:
+                time.sleep(4 * (i + 1) + random.uniform(0, 3))
+    assert last is not None
+    raise last
 
 
 def classify_status(text: str) -> str:
@@ -195,9 +216,7 @@ def fetch_rss(query: str, lang: str) -> list[dict]:
     url = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
         {"q": query, "hl": lang, "gl": "MY", "ceid": ceid}
     )
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        root = ET.fromstring(resp.read())
+    root = ET.fromstring(fetch_url(url, timeout=30))
     items = []
     for item in root.iter("item"):
         items.append({
@@ -224,11 +243,14 @@ def main() -> None:
     cutoff = now - timedelta(hours=WINDOW_HOURS)
     lines_out: dict[str, dict] = {}
 
+    official_ok = pulse_ok = True
+    news_failures = news_queries = 0
     try:
         official = fetch_official_rapidkl()
     except Exception as e:
         print(f"official source unavailable, falling back to news only: {e}", file=sys.stderr)
         official = {}
+        official_ok = False
 
     try:
         # PULSE alerts are fresher and timestamped; they take precedence over
@@ -236,11 +258,19 @@ def main() -> None:
         official.update(fetch_pulse_alerts())
     except Exception as e:
         print(f"PULSE alerts unavailable: {e}", file=sys.stderr)
+        pulse_ok = False
 
     for line_id, (q_en, q_ms) in LINES.items():
         news_best: dict | None = None  # most severe + most recent news match
         for q, lang in [(q_en, "en"), (q_ms, "ms")]:
-            for item in fetch_rss(q, lang):
+            news_queries += 1
+            try:
+                items = fetch_rss(q, lang)
+            except Exception as e:  # keep going: one throttled query must not kill the run
+                news_failures += 1
+                print(f"news query failed ({lang}): {e}", file=sys.stderr)
+                continue
+            for item in items:
                 published = None
                 if item["pubDate"]:
                     try:
@@ -279,11 +309,24 @@ def main() -> None:
         elif news_best:
             entry = {"status": news_best["status"], "source": "news", **news_best}
         else:
+            headline = "No disruption reported in the last 24 hours"
+            if line_id in RAPIDKL_LINE_IDS and not official_ok and not pulse_ok:
+                headline = "No disruption found in news (official Rapid KL feed unreachable on this check)"
             entry = {"status": "normal", "source": "news",
-                     "headline": "No disruption reported in the last 24 hours", "url": "", "published": None}
+                     "headline": headline, "url": "", "published": None}
         lines_out[line_id] = entry
 
-    out = {"generated_at": now.isoformat(), "lines": lines_out}
+    if news_failures == news_queries and not official_ok and not pulse_ok:
+        # Nothing could be fetched at all: fail loudly and keep the previous
+        # status.json rather than publishing an all-"normal" file made of nothing.
+        sys.exit("all sources failed; leaving status.json unchanged")
+
+    out = {
+        "generated_at": now.isoformat(),
+        "sources": {"official": official_ok, "pulse": pulse_ok,
+                    "news_queries": news_queries, "news_failures": news_failures},
+        "lines": lines_out,
+    }
     Path("status.json").write_text(json.dumps(out, indent=2))
     print(json.dumps({k: v["status"] for k, v in lines_out.items()}, indent=2))
 

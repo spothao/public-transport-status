@@ -155,24 +155,28 @@ function parsePulsePublished(body) {
 
 function parsePulseAlerts(markdown) {
   const result = {};
+  let total = 0, oldest = null;
   // Feed is newest-first: the first alert per line is authoritative, so a
   // resolution post clears an older disruption post.
   const re = /### \[([^\]]+)\]\((https:\/\/myrapid\.com\.my\/[^)]+)\)([\s\S]*?)(?=### \[|«|$)/g;
   let m;
   while ((m = re.exec(markdown)) !== null) {
     const title = m[1], url = m[2];
+    total++;
+    const when = parsePulsePublished(m[3]);
+    if (when && (!oldest || when < oldest)) oldest = when;
     for (const [needle, lineId] of PULSE_LINE_KEYWORDS) {
       if (title.toLowerCase().includes(needle) && !result[lineId]) {
         // classify on title + excerpt: alterations like "mod operasi sementara"
         // often appear only in the alert body
         const excerpt = m[3].replace(/\s+/g, " ").slice(0, 400);
         const status = isResolved(title) ? "normal" : classifyStatus(title + " " + excerpt);
-        result[lineId] = { status, headline: title, url, source: "official-live", published: parsePulsePublished(m[3]) };
+        result[lineId] = { status, headline: title, url, source: "official-live", published: when, checked: new Date().toISOString() };
         break;
       }
     }
   }
-  return result;
+  return { lines: result, total, oldest };
 }
 
 function decodeBingUrl(bingUrl) {
@@ -224,30 +228,65 @@ function fetchLiveKtm() {
       if (!md) continue;
       Object.assign(merged, parseBingNews(md));
     }
+    const answered = docs.filter(Boolean).length;
+    if (answered === 0) return "· KTM live news unavailable";
     let applied = 0;
     if (currentData) {
-      for (const [id, entry] of Object.entries(merged)) {
-        if (entry) { currentData.lines[id] = entry; applied++; }
+      const now = new Date().toISOString();
+      for (const id of Object.keys(KTM_LIVE_QUERIES)) {
+        const entry = merged[id];
+        const cur = currentData.lines[id];
+        if (entry) {
+          currentData.lines[id] = { ...entry, checked: now };
+          applied++;
+        } else if (!cur || cur.status === "normal") {
+          currentData.lines[id] = {
+            status: "normal", headline: "No disruption headlines in the last 24 hours",
+            url: "", source: "news-live", published: null, checked: now,
+          };
+        }
       }
       render(currentData);
     }
-    return applied > 0 ? applied + " KTM lines refreshed live" : "";
+    return applied > 0 ? "· " + applied + " KTM line" + (applied > 1 ? "s" : "") + " flagged by live news" : "· KTM: Bing News checked live (nothing in last 24h)";
   });
+}
+
+const RAIL_IDS = ["lrt-kelana-jaya", "lrt-ampang", "mrt-kajang", "mrt-putrajaya", "monorail"];
+const PULSE_PAGE = "https://myrapid.com.my/pulse/service-alerts-on-pulse/";
+
+function fmtShort(iso) {
+  return new Date(iso).toLocaleString("en-MY", { dateStyle: "medium", timeStyle: "short" });
 }
 
 function fetchLivePulse() {
   return fetch(PULSE_URL)
     .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
     .then(md => {
-      const live = parsePulseAlerts(md);
-      const applied = Object.keys(live);
-      if (applied.length > 0 && currentData) {
-        for (const id of applied) currentData.lines[id] = live[id];
-        currentData.generated_at = new Date().toISOString();
-        render(currentData);
-        return "· " + applied.length + " Rapid KL lines refreshed live";
+      const { lines, total, oldest } = parsePulseAlerts(md);
+      // The feed is mostly bus alerts, so "no rail line mentioned" is normal.
+      // Only an empty / unrecognisable feed counts as a failure.
+      if (total === 0) throw new Error("PULSE feed returned no alerts");
+      if (!currentData) return "";
+      const now = new Date().toISOString();
+      for (const id of Object.keys(lines)) currentData.lines[id] = lines[id];
+      // Rail lines with no alert in the latest page: only replace a cached
+      // "normal"; a cached delay/breakdown is kept (the feed page may be too
+      // short to show its resolution).
+      const quiet = RAIL_IDS.filter(id => !lines[id]);
+      for (const id of quiet) {
+        const cur = currentData.lines[id];
+        if (!cur || cur.status === "normal") {
+          currentData.lines[id] = {
+            status: "normal",
+            headline: "No rail alerts in the latest " + total + " PULSE alerts" + (oldest ? " (back to " + fmtShort(oldest) + ")" : ""),
+            url: PULSE_PAGE, source: "official-live", published: null, checked: now,
+          };
+        }
       }
-      throw new Error("no line alerts parsed");
+      render(currentData);
+      const n = Object.keys(lines).length;
+      return "· Rapid KL: PULSE checked live (" + (n ? n + " line alert" + (n > 1 ? "s" : "") : "no rail alerts in latest " + total) + ")";
     })
     .catch(e => "· live refresh unavailable (" + e.message + ")");
 }
@@ -259,8 +298,10 @@ fetch("status.json", { cache: "no-store" })
     render(data);
     const note = Promise.all([fetchLivePulse(), fetchLiveKtm()]);
     const el = document.getElementById("live-status");
+    const ageH = (Date.now() - new Date(data.generated_at).getTime()) / 3600000;
+    const stale = ageH > 6 ? " · ⚠ scheduled check last ran " + fmtShort(data.generated_at) : "";
     if (el) note.then(([pulseMsg, ktmMsg]) => {
-      el.textContent = [pulseMsg, ktmMsg].filter(Boolean).join(" ");
+      el.textContent = [pulseMsg, ktmMsg].filter(Boolean).join(" ") + stale;
     });
   })
   .catch(() => {
@@ -290,7 +331,7 @@ function render(data) {
       : s.source === "official" ? "⚡ Rapid KL official"
       : s.source === "news-live" ? "📰 News (live)"
       : "📰 News-derived";
-    meta += srcLabel + " · Checked: " + new Date(data.generated_at).toLocaleString("en-MY", { dateStyle: "medium", timeStyle: "short" });
+    meta += srcLabel + " · Checked: " + new Date(s.checked || data.generated_at).toLocaleString("en-MY", { dateStyle: "medium", timeStyle: "short" });
     card.innerHTML = `
       <div class="card-head">
         <span class="line-name">${line.name}</span>
