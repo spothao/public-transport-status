@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T07:02:24.785149+00:00",
+  "generated_at": "2026-12-15T07:50:13.046506+00:00",
   "sources": {
     "official": true,
     "pulse": true,
@@ -30,29 +30,29 @@
     },
     "lrt-ampang": {
       "status": "normal",
-      "source": "official",
-      "headline": "KEMAS KINI LALUAN AMPANG: PERKHIDMATAN KEMBALI NORMAL BERMULA JAM 8.14 MALAM",
-      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-perkhidmatan-kembali-normal-bermula-jam-8-14-malam/",
+      "source": "news",
+      "headline": "No disruption reported in the last 24 hours",
+      "url": "",
       "published": null
     },
     "mrt-kajang": {
       "status": "normal",
-      "source": "official",
-      "headline": "Normal service (per Rapid KL official)",
+      "source": "news",
+      "headline": "No disruption reported in the last 24 hours",
       "url": "",
       "published": null
     },
     "mrt-putrajaya": {
       "status": "normal",
-      "source": "official",
-      "headline": "Normal service (per Rapid KL official)",
+      "source": "news",
+      "headline": "No disruption reported in the last 24 hours",
       "url": "",
       "published": null
     },
     "monorail": {
       "status": "normal",
-      "source": "official",
-      "headline": "Normal service (per Rapid KL official)",
+      "source": "news",
+      "headline": "No disruption reported in the last 24 hours",
       "url": "",
       "published": null
     }
