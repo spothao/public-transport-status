@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-15T21:13:43.454152+00:00",
+  "generated_at": "2026-12-15T22:19:54.303427+00:00",
   "sources": {
-    "official": true,
-    "pulse": true,
+    "official": false,
+    "pulse": false,
     "news_queries": 14,
     "news_failures": 0
   },
@@ -23,36 +23,36 @@
     },
     "lrt-kelana-jaya": {
       "status": "normal",
-      "source": "official",
-      "headline": "Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)",
-      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-97/",
-      "published": "2026-12-14T17:17:00+08:00"
+      "source": "news",
+      "headline": "No disruption found in news (official Rapid KL feed unreachable on this check)",
+      "url": "",
+      "published": null
     },
     "lrt-ampang": {
       "status": "normal",
-      "source": "official",
-      "headline": "KEMAS KINI LALUAN AMPANG: PERKHIDMATAN KEMBALI NORMAL BERMULA JAM 8.14 MALAM",
-      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-perkhidmatan-kembali-normal-bermula-jam-8-14-malam/",
+      "source": "news",
+      "headline": "No disruption found in news (official Rapid KL feed unreachable on this check)",
+      "url": "",
       "published": null
     },
     "mrt-kajang": {
       "status": "normal",
-      "source": "official",
-      "headline": "Normal service (per Rapid KL official)",
+      "source": "news",
+      "headline": "No disruption found in news (official Rapid KL feed unreachable on this check)",
       "url": "",
       "published": null
     },
     "mrt-putrajaya": {
       "status": "normal",
-      "source": "official",
-      "headline": "Normal service (per Rapid KL official)",
+      "source": "news",
+      "headline": "No disruption found in news (official Rapid KL feed unreachable on this check)",
       "url": "",
       "published": null
     },
     "monorail": {
       "status": "normal",
-      "source": "official",
-      "headline": "Normal service (per Rapid KL official)",
+      "source": "news",
+      "headline": "No disruption found in news (official Rapid KL feed unreachable on this check)",
       "url": "",
       "published": null
     }
