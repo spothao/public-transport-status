@@ -16,7 +16,10 @@ permissions:
 
 concurrency:
   group: update-status
-  cancel-in-progress: true
+  # Let a running update finish (and push) instead of cancelling it when a
+  # newer run arrives; the newer run waits its turn. GitHub keeps only the
+  # newest pending run per group, which is fine for a status refresh.
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -41,5 +44,65 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add status.json
           git diff --cached --quiet || git commit -m "Update status.json [skip ci]"
-          git pull --rebase origin main
-          git push
+
+          # actions/checkout checks out the commit recorded when this run was
+          # created, which can be older than main by the time the job starts
+          # (e.g. a delayed scheduled run created while a manual run was still
+          # pushing). Rebase onto the current main and push; retry if another
+          # push lands in between. If the only conflict is status.json, keep
+          # whichever copy has the newer generated_at. Any other conflict
+          # fails the run so real changes are never silently dropped.
+          newer_status() {
+            python3 - "$1" "$2" <<'PY'
+          import json, sys
+          from datetime import datetime
+
+          def generated_at(path):
+              try:
+                  with open(path) as f:
+                      return datetime.fromisoformat(json.load(f)["generated_at"])
+              except Exception:
+                  return None
+
+          remote, local = generated_at(sys.argv[1]), generated_at(sys.argv[2])
+          # Prefer this run's copy unless the copy already on main is strictly newer.
+          print("remote" if remote is not None and (local is None or remote > local) else "local")
+          PY
+          }
+
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin main; then
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push failed on attempt $attempt (main probably moved); retrying."
+            elif [ -d "$(git rev-parse --git-dir)/rebase-merge" ] || [ -d "$(git rev-parse --git-dir)/rebase-apply" ]; then
+              conflicts="$(git diff --name-only --diff-filter=U)"
+              if [ "$conflicts" != "status.json" ] \
+                 || ! git cat-file -e :2:status.json 2>/dev/null \
+                 || ! git cat-file -e :3:status.json 2>/dev/null; then
+                echo "::error::Rebase conflict outside status.json (or status.json deleted); not auto-resolving: ${conflicts:-none}"
+                git rebase --abort || true
+                exit 1
+              fi
+              # During a rebase, stage 2 (:2) is the upstream side (main on the
+              # remote) and stage 3 (:3) is the commit being replayed (this run).
+              git show :2:status.json > "$RUNNER_TEMP/status-remote.json"
+              git show :3:status.json > "$RUNNER_TEMP/status-local.json"
+              pick="$(newer_status "$RUNNER_TEMP/status-remote.json" "$RUNNER_TEMP/status-local.json")"
+              if [ "$pick" = "remote" ]; then
+                git checkout --ours -- status.json
+                echo "status.json conflict: kept the newer copy already on main."
+              else
+                git checkout --theirs -- status.json
+                echo "status.json conflict: kept this run's newer copy."
+              fi
+              git add status.json
+              GIT_EDITOR=true git rebase --continue
+            else
+              echo "git pull --rebase failed on attempt $attempt without a conflict; retrying."
+            fi
+            sleep $((attempt * 3))
+          done
+          echo "::error::Could not push status.json after 5 attempts."
+          exit 1
