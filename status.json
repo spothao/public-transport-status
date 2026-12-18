@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T17:47:46.040177+00:00",
+  "generated_at": "2026-12-18T18:47:26.749753+00:00",
   "sources": {
     "official": true,
     "pulse": true,
@@ -24,16 +24,16 @@
     "lrt-kelana-jaya": {
       "status": "normal",
       "source": "official",
-      "headline": "Normal service (per Rapid KL official)",
-      "url": "",
-      "published": null
+      "headline": "Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)",
+      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-100/",
+      "published": "2026-12-17T17:00:00+08:00"
     },
     "lrt-ampang": {
-      "status": "normal",
+      "status": "delayed",
       "source": "official",
-      "headline": "KEMAS KINI LALUAN AMPANG: PERKHIDMATAN KEMBALI NORMAL BERMULA JAM 8.14 MALAM",
-      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-perkhidmatan-kembali-normal-bermula-jam-8-14-malam/",
-      "published": null
+      "headline": "Kemas Kini Laluan Ampang/Sri Petaling",
+      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1444/",
+      "published": "2026-12-17T16:45:00+08:00"
     },
     "mrt-kajang": {
       "status": "normal",
@@ -43,11 +43,11 @@
       "published": null
     },
     "mrt-putrajaya": {
-      "status": "normal",
+      "status": "delayed",
       "source": "official",
-      "headline": "Normal service (per Rapid KL official)",
-      "url": "",
-      "published": null
+      "headline": "Perkhidmatan Pulih: Laluan Putrajaya",
+      "url": "https://myrapid.com.my/perkhidmatan-pulih-laluan-putrajaya-22/",
+      "published": "2026-12-17T12:23:00+08:00"
     },
     "monorail": {
       "status": "normal",
