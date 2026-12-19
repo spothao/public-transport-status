@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-19T08:22:11.716289+00:00",
+  "generated_at": "2026-12-19T08:32:54.186792+00:00",
   "sources": {
     "official": true,
-    "pulse": false,
+    "pulse": true,
     "news_queries": 14,
     "news_failures": 0
   },
@@ -23,36 +23,36 @@
     },
     "lrt-kelana-jaya": {
       "status": "normal",
-      "source": "news",
-      "headline": "No disruption reported in the last 24 hours",
-      "url": "",
-      "published": null
+      "source": "official",
+      "headline": "Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)",
+      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-102/",
+      "published": "2026-12-18T17:00:00+08:00"
     },
     "lrt-ampang": {
-      "status": "normal",
+      "status": "delayed",
       "source": "official",
-      "headline": "KEMAS KINI LALUAN AMPANG: PERKHIDMATAN KEMBALI NORMAL BERMULA JAM 8.14 MALAM",
-      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-perkhidmatan-kembali-normal-bermula-jam-8-14-malam/",
-      "published": null
+      "headline": "Kemas Kini Laluan Ampang/Sri Petaling",
+      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1446/",
+      "published": "2026-12-18T16:45:00+08:00"
     },
     "mrt-kajang": {
       "status": "normal",
-      "source": "news",
-      "headline": "No disruption reported in the last 24 hours",
+      "source": "official",
+      "headline": "Normal service (per Rapid KL official)",
       "url": "",
       "published": null
     },
     "mrt-putrajaya": {
       "status": "normal",
-      "source": "news",
-      "headline": "No disruption reported in the last 24 hours",
+      "source": "official",
+      "headline": "Normal service (per Rapid KL official)",
       "url": "",
       "published": null
     },
     "monorail": {
       "status": "normal",
-      "source": "news",
-      "headline": "No disruption reported in the last 24 hours",
+      "source": "official",
+      "headline": "Normal service (per Rapid KL official)",
       "url": "",
       "published": null
     }
