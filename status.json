@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-19T07:20:54.310976+00:00",
+  "generated_at": "2026-12-19T08:22:11.716289+00:00",
   "sources": {
-    "official": false,
+    "official": true,
     "pulse": false,
     "news_queries": 14,
     "news_failures": 0
@@ -24,35 +24,35 @@
     "lrt-kelana-jaya": {
       "status": "normal",
       "source": "news",
-      "headline": "No disruption found in news (official Rapid KL feed unreachable on this check)",
+      "headline": "No disruption reported in the last 24 hours",
       "url": "",
       "published": null
     },
     "lrt-ampang": {
       "status": "normal",
-      "source": "news",
-      "headline": "No disruption found in news (official Rapid KL feed unreachable on this check)",
-      "url": "",
+      "source": "official",
+      "headline": "KEMAS KINI LALUAN AMPANG: PERKHIDMATAN KEMBALI NORMAL BERMULA JAM 8.14 MALAM",
+      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-perkhidmatan-kembali-normal-bermula-jam-8-14-malam/",
       "published": null
     },
     "mrt-kajang": {
       "status": "normal",
       "source": "news",
-      "headline": "No disruption found in news (official Rapid KL feed unreachable on this check)",
+      "headline": "No disruption reported in the last 24 hours",
       "url": "",
       "published": null
     },
     "mrt-putrajaya": {
       "status": "normal",
       "source": "news",
-      "headline": "No disruption found in news (official Rapid KL feed unreachable on this check)",
+      "headline": "No disruption reported in the last 24 hours",
       "url": "",
       "published": null
     },
     "monorail": {
       "status": "normal",
       "source": "news",
-      "headline": "No disruption found in news (official Rapid KL feed unreachable on this check)",
+      "headline": "No disruption reported in the last 24 hours",
       "url": "",
       "published": null
     }
