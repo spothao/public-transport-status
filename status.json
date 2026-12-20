@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-20T15:51:45.218334+00:00",
+  "generated_at": "2026-12-20T16:43:58.599636+00:00",
   "sources": {
-    "official": false,
-    "pulse": false,
+    "official": true,
+    "pulse": true,
     "news_queries": 14,
     "news_failures": 0
   },
@@ -23,36 +23,36 @@
     },
     "lrt-kelana-jaya": {
       "status": "normal",
-      "source": "news",
-      "headline": "No disruption found in news (official Rapid KL feed unreachable on this check)",
+      "source": "official",
+      "headline": "Normal service (per Rapid KL official)",
       "url": "",
       "published": null
     },
     "lrt-ampang": {
       "status": "normal",
-      "source": "news",
-      "headline": "No disruption found in news (official Rapid KL feed unreachable on this check)",
-      "url": "",
+      "source": "official",
+      "headline": "KEMAS KINI LALUAN AMPANG: PERKHIDMATAN KEMBALI NORMAL BERMULA JAM 8.14 MALAM",
+      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-perkhidmatan-kembali-normal-bermula-jam-8-14-malam/",
       "published": null
     },
     "mrt-kajang": {
-      "status": "delayed",
-      "source": "news",
-      "headline": "Gangguan Perkhidmatan Sementara BIMB Mobile, Pemulihan Secara Berperingkat - Bank Islam",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNOUt1LWlFcklfMnFzMGhGdENzb0NxeXdVNmtpRTdaTDlIbEgzMVNKSV94ak9pUlRJeEM2SHV3OTR1djA2TGE4cDNleDl0M1Y2UEtzQ0M4QnY4aE1LMEstUU1xSy02WUNsYXF1azdJU2RnTjllNzBGZlliVTVQU1o4V1Vwdk9KX2E5dmh0VlRHRlppQzExUnNSdnFhcVZHRkh0aXhrTEk4UFFCcXl4UVowMkZTSFhrem8?oc=5",
-      "published": "2026-12-20T07:44:53+00:00"
+      "status": "normal",
+      "source": "official",
+      "headline": "Recently reported in news (official status: Normal): Gangguan sistem semboyan punca tren MRT Laluan Kajang lewat",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNQ3ZpUmN2U3lBTUY5dGI0c09xVHZDaWlILXA5V1VqMktfQkVXcFhwdlkxNlVPQzM0SlZ2OER5YmhrS1lzLTBkRVAyNUJ6WFE4VnVBMFFhZm1UUFprU09zSVUxaFZMeXZKS3VmTlAxS1oxT01SOUgzODBqeUlBckZJbW1QOWJpRndmQTR3QkVXZ1RBX2tLdXFIaWFDVmFteGZDZUxWSUJ3?oc=5",
+      "published": null
     },
     "mrt-putrajaya": {
       "status": "normal",
-      "source": "news",
-      "headline": "No disruption found in news (official Rapid KL feed unreachable on this check)",
+      "source": "official",
+      "headline": "Normal service (per Rapid KL official)",
       "url": "",
       "published": null
     },
     "monorail": {
       "status": "normal",
-      "source": "news",
-      "headline": "No disruption found in news (official Rapid KL feed unreachable on this check)",
+      "source": "official",
+      "headline": "Normal service (per Rapid KL official)",
       "url": "",
       "published": null
     }
