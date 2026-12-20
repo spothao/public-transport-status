@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T07:04:00.586986+00:00",
+  "generated_at": "2026-12-20T08:15:37.253806+00:00",
   "sources": {
     "official": true,
     "pulse": true,
@@ -23,36 +23,36 @@
     },
     "lrt-kelana-jaya": {
       "status": "normal",
-      "source": "official",
-      "headline": "Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)",
-      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-101/",
-      "published": "2026-12-18T17:00:00+08:00"
+      "source": "news",
+      "headline": "No disruption reported in the last 24 hours",
+      "url": "",
+      "published": null
     },
     "lrt-ampang": {
       "status": "normal",
-      "source": "official",
-      "headline": "KEMAS KINI LALUAN AMPANG: PERKHIDMATAN KEMBALI NORMAL BERMULA JAM 8.14 MALAM",
-      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-perkhidmatan-kembali-normal-bermula-jam-8-14-malam/",
+      "source": "news",
+      "headline": "No disruption reported in the last 24 hours",
+      "url": "",
       "published": null
     },
     "mrt-kajang": {
       "status": "delayed",
-      "source": "official",
-      "headline": "Kelewatan Tren: Laluan Kajang",
-      "url": "https://myrapid.com.my/kelewatan-tren-laluan-kajang-40/",
-      "published": "2026-12-20T06:59:00+08:00"
+      "source": "news",
+      "headline": "Gangguan sistem semboyan punca tren MRT Laluan Kajang lewat",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNQ3ZpUmN2U3lBTUY5dGI0c09xVHZDaWlILXA5V1VqMktfQkVXcFhwdlkxNlVPQzM0SlZ2OER5YmhrS1lzLTBkRVAyNUJ6WFE4VnVBMFFhZm1UUFprU09zSVUxaFZMeXZKS3VmTlAxS1oxT01SOUgzODBqeUlBckZJbW1QOWJpRndmQTR3QkVXZ1RBX2tLdXFIaWFDVmFteGZDZUxWSUJ3?oc=5",
+      "published": "2026-12-20T02:27:00+00:00"
     },
     "mrt-putrajaya": {
       "status": "normal",
-      "source": "official",
-      "headline": "Normal service (per Rapid KL official)",
+      "source": "news",
+      "headline": "No disruption reported in the last 24 hours",
       "url": "",
       "published": null
     },
     "monorail": {
       "status": "normal",
-      "source": "official",
-      "headline": "Normal service (per Rapid KL official)",
+      "source": "news",
+      "headline": "No disruption reported in the last 24 hours",
       "url": "",
       "published": null
     }
