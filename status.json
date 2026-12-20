@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-20T04:20:20.633367+00:00",
+  "generated_at": "2026-12-20T05:15:24.223706+00:00",
   "sources": {
-    "official": true,
-    "pulse": true,
+    "official": false,
+    "pulse": false,
     "news_queries": 14,
     "news_failures": 0
   },
@@ -23,36 +23,36 @@
     },
     "lrt-kelana-jaya": {
       "status": "normal",
-      "source": "official",
-      "headline": "Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)",
-      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-101/",
-      "published": "2026-12-18T17:00:00+08:00"
+      "source": "news",
+      "headline": "No disruption found in news (official Rapid KL feed unreachable on this check)",
+      "url": "",
+      "published": null
     },
     "lrt-ampang": {
       "status": "normal",
-      "source": "official",
-      "headline": "KEMAS KINI LALUAN AMPANG: PERKHIDMATAN KEMBALI NORMAL BERMULA JAM 8.14 MALAM",
-      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-perkhidmatan-kembali-normal-bermula-jam-8-14-malam/",
+      "source": "news",
+      "headline": "No disruption found in news (official Rapid KL feed unreachable on this check)",
+      "url": "",
       "published": null
     },
     "mrt-kajang": {
       "status": "delayed",
-      "source": "official",
-      "headline": "Kelewatan Tren: Laluan Kajang",
-      "url": "https://myrapid.com.my/kelewatan-tren-laluan-kajang-40/",
-      "published": "2026-12-20T06:59:00+08:00"
+      "source": "news",
+      "headline": "Penganggur didenda RM6,000 miliki video lucah",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPd2VJcFJGZjJ2Z29OYVdhbmxZNXRXaG5tcV9GR3BEY2wyY3M1NGVZWlB4eFlsNGJURHFnblhEV2xlVHdZbTZMSkJ0YUR0MmROX2J2OTFJWUFQcnVvV2FlSnBMRTFmcGxCTmFjYUc4NWZSUjJuOXFMTVZKbVp1QnhVWWVySzM1YUhhNEV1dWxYZl9YQQ?oc=5",
+      "published": "2026-12-20T02:59:00+00:00"
     },
     "mrt-putrajaya": {
       "status": "normal",
-      "source": "official",
-      "headline": "Normal service (per Rapid KL official)",
+      "source": "news",
+      "headline": "No disruption found in news (official Rapid KL feed unreachable on this check)",
       "url": "",
       "published": null
     },
     "monorail": {
       "status": "normal",
-      "source": "official",
-      "headline": "Normal service (per Rapid KL official)",
+      "source": "news",
+      "headline": "No disruption found in news (official Rapid KL feed unreachable on this check)",
       "url": "",
       "published": null
     }
