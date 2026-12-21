@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T22:12:58.186108+00:00",
+  "generated_at": "2026-12-21T23:16:20.209394+00:00",
   "sources": {
     "official": true,
     "pulse": true,
@@ -24,23 +24,23 @@
     "lrt-kelana-jaya": {
       "status": "normal",
       "source": "official",
+      "headline": "Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)",
+      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-103/",
+      "published": "2026-12-21T17:00:00+08:00"
+    },
+    "lrt-ampang": {
+      "status": "delayed",
+      "source": "official",
+      "headline": "Kemas Kini Laluan Ampang/Sri Petaling",
+      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1449/",
+      "published": "2026-12-21T16:45:00+08:00"
+    },
+    "mrt-kajang": {
+      "status": "normal",
+      "source": "official",
       "headline": "Normal service (per Rapid KL official)",
       "url": "",
       "published": null
-    },
-    "lrt-ampang": {
-      "status": "normal",
-      "source": "official",
-      "headline": "KEMAS KINI LALUAN AMPANG: PERKHIDMATAN KEMBALI NORMAL BERMULA JAM 8.14 MALAM",
-      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-perkhidmatan-kembali-normal-bermula-jam-8-14-malam/",
-      "published": null
-    },
-    "mrt-kajang": {
-      "status": "delayed",
-      "source": "official",
-      "headline": "Kelewatan Tren: Laluan Kajang",
-      "url": "https://myrapid.com.my/kelewatan-tren-laluan-kajang-56/",
-      "published": "2026-12-20T23:00:00+08:00"
     },
     "mrt-putrajaya": {
       "status": "normal",
