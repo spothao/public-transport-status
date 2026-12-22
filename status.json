@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T21:57:08.201264+00:00",
+  "generated_at": "2026-12-22T22:26:04.942646+00:00",
   "sources": {
     "official": true,
     "pulse": true,
@@ -25,22 +25,22 @@
       "status": "normal",
       "source": "official",
       "headline": "Kemas Kini: Laluan Kelana Jaya (Stesen Kerinchi, Abdullah Hukum, Bangsar dan KL Sentral)",
-      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-103/",
-      "published": "2026-12-21T17:00:00+08:00"
+      "url": "https://myrapid.com.my/kemas-kini-laluan-kelana-jaya-stesen-kerinchi-abdullah-hukum-bangsar-dan-kl-sentral-104/",
+      "published": "2026-12-22T17:00:00+08:00"
     },
     "lrt-ampang": {
       "status": "delayed",
       "source": "official",
       "headline": "Kemas Kini Laluan Ampang/Sri Petaling",
-      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1449/",
-      "published": "2026-12-21T16:45:00+08:00"
+      "url": "https://myrapid.com.my/kemas-kini-laluan-ampang-sri-petaling-1451/",
+      "published": "2026-12-22T16:45:00+08:00"
     },
     "mrt-kajang": {
-      "status": "normal",
+      "status": "delayed",
       "source": "official",
-      "headline": "Normal service (per Rapid KL official)",
-      "url": "",
-      "published": null
+      "headline": "Kemas Kini: Laluan Kajang (Stesen Muzium Negara)",
+      "url": "https://myrapid.com.my/kemas-kini-laluan-kajang-stesen-muzium-negara-8/",
+      "published": "2026-12-22T20:54:00+08:00"
     },
     "mrt-putrajaya": {
       "status": "normal",
