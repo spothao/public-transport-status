@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T12:15:17.632988+00:00",
+  "generated_at": "2026-12-22T13:20:37.306192+00:00",
   "sources": {
     "official": true,
     "pulse": true,
@@ -8,11 +8,11 @@
   },
   "lines": {
     "ktm-komuter": {
-      "status": "normal",
+      "status": "delayed",
       "source": "news",
-      "headline": "No disruption reported in the last 24 hours",
-      "url": "",
-      "published": null
+      "headline": "UK employees lose 167 hours a year to commuter delays",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNWXJ2TFVPaWJzZUJIWlpMRE9rTEhELTMwem16Mk4tNTdMODA1Y3VsTk1JUC1tMXFuMDJmMGgyMzJSTlRIYVFRTllMWG1OVnU4TUVKUkF2V3RkdHdicFFKc1QxblJaS0d4R1AtRUl1ZDUyd1pLbk1mNlNMOUNUWDNMSg?oc=5",
+      "published": "2026-12-21T17:52:31+00:00"
     },
     "ktm-ets": {
       "status": "normal",
