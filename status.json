@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T03:15:11.163670+00:00",
+  "generated_at": "2026-12-24T03:41:21.522438+00:00",
   "sources": {
     "official": true,
     "pulse": true,
@@ -44,15 +44,15 @@
     },
     "mrt-putrajaya": {
       "status": "normal",
-      "source": "official",
-      "headline": "Normal service (per Rapid KL official)",
+      "source": "news",
+      "headline": "No disruption reported in the last 24 hours",
       "url": "",
       "published": null
     },
     "monorail": {
       "status": "normal",
-      "source": "official",
-      "headline": "Normal service (per Rapid KL official)",
+      "source": "news",
+      "headline": "No disruption reported in the last 24 hours",
       "url": "",
       "published": null
     }
