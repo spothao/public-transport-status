@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-27T00:00:17.555293+00:00",
+  "generated_at": "2026-12-27T00:49:30.596898+00:00",
   "sources": {
     "official": false,
     "pulse": false,
     "news_queries": 14,
-    "news_failures": 1
+    "news_failures": 0
   },
   "lines": {
     "ktm-komuter": {
